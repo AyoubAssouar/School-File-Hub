@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ultimate-mcp": {
+      "command": "C:\\ultimate-rust-mcp\\ultimate-mcp.exe",
+      "args": [],
+      "env": {}
+    }
+  }
+}

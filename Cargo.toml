@@ -1,0 +1,167 @@
+[package]
+name = "ultimate-mcp"
+version = "1.0.0"
+edition = "2024"
+authors = ["Ultimate MCP"]
+description = "The most comprehensive Rust MCP server - 500+ pure system control tools"
+license = "MIT"
+rust-version = "1.85"
+
+[[bin]]
+name = "ultimate-mcp"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json", "stream", "multipart", "cookies", "rustls-tls"], default-features = false }
+
+# System info
+sysinfo = "0.33"
+
+# File walking
+walkdir = "2"
+globset = "0.4"
+
+# Compression
+zip = "2"
+tar = "0.4"
+flate2 = "1"
+bzip2 = "0.5"
+xz2 = "0.1"
+zstd = "0.13"
+
+# Regex
+regex = "1"
+
+# SQLite
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# Git
+git2 = "0.19"
+
+# Image processing
+image = "0.25"
+
+# Crypto
+aes-gcm = "0.10"
+chacha20poly1305 = "0.10"
+rsa = "0.9"
+sha2 = "0.10"
+sha1 = "0.10"
+md-5 = "0.10"
+hmac = "0.12"
+argon2 = "0.5"
+bcrypt = "0.16"
+pbkdf2 = { version = "0.12", features = ["simple"] }
+hkdf = "0.12"
+crc32fast = "1"
+
+# Encoding
+base64 = "0.22"
+hex = "0.4"
+percent-encoding = "2"
+
+# UUID
+uuid = { version = "1", features = ["v4", "v7"] }
+
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Notify (file watching)
+notify = "7"
+
+# Random
+rand = "0.9"
+
+# Audio
+hound = "3"
+
+# Digest trait
+digest = "0.10"
+
+# CSV
+csv = "1"
+
+# TOML
+toml = "0.8"
+
+# YAML
+serde_yaml = "0.9"
+
+# XML
+quick-xml = { version = "0.37", features = ["serialize"] }
+
+# QR code
+qrcode = "0.14"
+
+# URL parsing
+url = "2"
+
+# DNS
+trust-dns-resolver = "0.23"
+
+# Diff
+similar = "2"
+
+# Byte sizes
+bytesize = "2"
+
+# Tempfile
+tempfile = "3"
+
+# Windows-specific dependencies
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Services",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Power",
+    "Win32_System_Shutdown",
+    "Win32_System_WindowsProgramming",
+    "Win32_System_Environment",
+    "Win32_System_TaskScheduler",
+    "Win32_System_EventLog",
+    "Win32_Security",
+    "Win32_Security_Credentials",
+    "Win32_Storage_FileSystem",
+    "Win32_Networking_WinSock",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_Graphics_Gdi",
+    "Win32_Devices_Usb",
+    "Win32_Media_Audio",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Pipes",
+    "Win32_System_Console",
+    "Win32_System_SystemServices",
+    "Win32_System_Memory",
+    "Win32_System_Performance",
+    "Win32_System_IO",
+]}
+winreg = "0.55"
+wmi = "0.14"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
